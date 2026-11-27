@@ -1,0 +1,4 @@
+Bricolage Grotesque and Hanken Grotesk are free fonts released under the SIL Open Font License 1.1
+(https://openfontlicense.org). They may be used, copied and embedded in websites and apps, including commercial ones.
+The font files here come from the Fontsource packages @fontsource-variable/bricolage-grotesque and
+@fontsource-variable/hanken-grotesk.

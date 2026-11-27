@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HSL Travel &amp; Tours | Reservation Portal</title>
+  <meta name="description" content="HSL Travel &amp; Tours staff portal for managing flights with seats, reservations and printable reservation documents.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#542022">
+
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HSL Travel &amp; Tours | Reservation Portal">
+  <meta property="og:description" content="Flights with seats and group reservations for HSL Travel &amp; Tours.">
+  <meta property="og:image" content="/assets/icons/social-share.png">
+
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- Shown only if the page is opened without the server (e.g. double-clicked as a file). The app hides it when it starts. -->
+  <div id="startupNotice" class="startup-notice">
+    <h1>This page needs the server running</h1>
+    <p>Do not open <code>index.html</code> directly. Open a terminal in the project folder and run:</p>
+    <p><code>npm install</code> (first time only)<br><code>npm start</code></p>
+    <p>Then open <b>http://localhost:3000</b> in your browser.</p>
+    <noscript><p><b>JavaScript is turned off</b> in your browser. This portal needs it to work.</p></noscript>
+  </div>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ SIGN-IN ============ -->
+  <section id="loginScreen" class="login" hidden>
+    <div class="login-art" aria-hidden="true">
+      <div class="login-art-inner">
+        <p class="login-claim">Seats first.<br>Names when you have them.</p>
+        <div class="seats seats-lg" id="loginSeats"></div>
+      </div>
+    </div>
+    <div class="login-panel">
+      <div class="login-card">
+        <img class="login-logo brand-logo" src="/api/settings/logo" alt="HSL Travel &amp; Tours" width="150">
+        <h1>Welcome back</h1>
+        <p class="muted">Sign in to manage flights, seats and reservations.</p>
+        <div id="loginError" class="alert alert-error" role="alert" hidden></div>
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="loginUser">Username</label>
+            <input id="loginUser" name="username" type="text" autocomplete="username" required autofocus>
+          </div>
+          <div class="field">
+            <label for="loginPass">Password</label>
+            <input id="loginPass" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit" id="loginBtn">Sign in</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ APPLICATION ============ -->
+  <div id="appScreen" class="app" hidden>
+    <aside id="sidebar" class="sidebar" aria-label="Main">
+      <div class="sidebar-brand">
+        <img class="brand-logo" src="/api/settings/logo" alt="HSL Travel &amp; Tours" width="140">
+      </div>
+      <nav class="nav" aria-label="Primary">
+        <a href="#/dashboard" data-nav="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</a>
+        <a href="#/flights" data-nav="flights"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="4" height="4" rx="1"/><rect x="10" y="4" width="4" height="4" rx="1"/><rect x="17" y="4" width="4" height="4" rx="1"/><rect x="3" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="17" y="10" width="4" height="4" rx="1"/><rect x="3" y="16" width="4" height="4" rx="1"/><rect x="10" y="16" width="4" height="4" rx="1"/></svg>Flights &amp; seats</a>
+        <a href="#/bookings/new" data-nav="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New booking</a>
+        <a href="#/bookings" data-nav="bookings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>All bookings</a>
+        <a href="#/settings" data-nav="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a>
+      </nav>
+      <div class="sidebar-foot">
+        <div>
+          <div id="terminalName" class="terminal-name"></div>
+          <div id="userName" class="terminal-sub"></div>
+        </div>
+        <button type="button" class="btn btn-sm" id="logoutBtn">Sign out</button>
+      </div>
+    </aside>
+    <div id="scrim" class="scrim" hidden></div>
+
+    <div class="shell">
+      <header class="topbar">
+        <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <h1 id="pageTitle">Dashboard</h1>
+        <form id="quickSearch" class="quick-search" role="search">
+          <input id="quickSearchInput" type="search" placeholder="Find a PNR or passenger" aria-label="Find a booking by PNR or passenger name" autocomplete="off">
+        </form>
+      </header>
+
+      <main id="main" class="main" tabindex="-1"></main>
+
+      <footer class="footer">
+        <div class="footer-grid">
+          <div>
+            <strong id="footerAgency">HSL TRAVEL &amp; TOURS</strong>
+            <p class="muted">One Aim Excellence</p>
+            <p class="muted" id="footerContact"></p>
+          </div>
+          <nav aria-label="Footer">
+            <a href="#/dashboard">Dashboard</a>
+            <a href="#/flights">Flights &amp; seats</a>
+            <a href="#/bookings/new">New booking</a>
+            <a href="#/bookings">All bookings</a>
+            <a href="#/settings">Settings</a>
+          </nav>
+        </div>
+        <p class="muted copyright">&copy; <span id="year"></span> HSL Travel &amp; Tours. Internal staff system.</p>
+      </footer>
+    </div>
+  </div>
+
+  <dialog id="confirmDialog" class="dialog" aria-labelledby="confirmText">
+    <form method="dialog">
+      <p id="confirmText"></p>
+      <div class="dialog-actions">
+        <button class="btn" value="cancel" id="confirmCancel">Cancel</button>
+        <button class="btn btn-primary" value="ok" id="confirmOk">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <datalist id="airlines"></datalist>
+  <datalist id="airports"></datalist>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/views.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
